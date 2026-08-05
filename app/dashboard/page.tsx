@@ -147,8 +147,8 @@ const DashboardLayout = ({ children }: LayoutProps) => {
 
         {/* Row 2 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5  rounded-2xl p-4 bg-[#FFFFFF] min-h-[445px] max-w-[652px] flex flex-col">
-            <div className="w-[620px] h-[222px] bg-linear-to-tr from-[#313860] to-[#151928] rounded-xl ">
+          <div className="lg:col-span-5 overflow-hidden  rounded-2xl p-4 bg-[#FFFFFF] min-h-[445px] max-w-[652px] flex flex-col">
+            <div className="max-w-[620px] h-[222px] bg-linear-to-tr from-[#313860] to-[#151928] rounded-xl ">
               <Spline />
             </div>
             <div className="w-[127.5px] h-[50.5px] flex flex-col gap-1 mt-[24px]">
