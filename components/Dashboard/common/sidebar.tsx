@@ -2,22 +2,22 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Home,
   BarChart2,
   CreditCard,
   Wrench,
   User,
-  FileText,
-  Rocket,
   HelpCircle,
   LayoutDashboard,
+  LogOut,
 } from "lucide-react";
 
 const Sidebar = () => {
-  const pathname = usePathname();
 
+  const pathname = usePathname();
+  const route = useRouter()  //for temp out
   const mainNavItems = [
     { name: "Dashboard", href: "/dashboard", icon: Home },
     { name: "Tables", href: "/dashboard/tables", icon: BarChart2 },
@@ -27,12 +27,12 @@ const Sidebar = () => {
 
   const accountNavItems = [
     { name: "Profile", href: "/dashboard/profile", icon: User },
-    { name: "Sign In", href: "/dashboard/signin", icon: FileText },
-    { name: "Sign Up", href: "/dashboard/signup", icon: Rocket },
+    // { name: "Sign In", href: "/dashboard/signin", icon: FileText },
+    // { name: "Sign Up", href: "/dashboard/signup", icon: Rocket },
   ];
 
   return (
-    <aside className="w-full h-full min-h-screen bg-slate-50 border-slate-100 p-2 lg:p-4 flex flex-col  select-none">
+    <aside className="w-full h-full min-h-screen  border-slate-100 p-2 lg:p-4 flex flex-col  select-none">
       <div>
         <div className="flex items-center justify-center lg:justify-start gap-3 px-1 lg:px-3 py-4 mb-[27.5px]">
           <LayoutDashboard className="w-4 h-4 text-[#2D3748]" />
@@ -58,7 +58,7 @@ const Sidebar = () => {
                 title={item.name}
                 className={`flex w-full items-center justify-center lg:justify-start gap-3.5 px-2 lg:px-4 py-3 rounded-2xl text-xs font-bold transition-all ${
                   isActive
-                    ? "bg-white text-slate-800 shadow-md shadow-slate-200/50"
+                    ? "bg-[#FFFFFF] text-slate-800 shadow-md shadow-slate-200/50"
                     : "text-slate-400 hover:text-slate-600 hover:bg-slate-100/60"
                 }`}
               >
@@ -66,7 +66,7 @@ const Sidebar = () => {
                   className={`p-2 rounded-xl flex items-center justify-center transition-colors shrink-0 ${
                     isActive
                       ? "bg-[#4FD1C5] text-white shadow-sm"
-                      : "bg-white text-[#4FD1C5] border border-slate-100"
+                      : "bg-[#FFFFFF] text-[#4FD1C5] border border-slate-100"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -113,6 +113,12 @@ const Sidebar = () => {
               </Link>
             );
           })}
+          <button onClick={()=>route.push('/auth/register')} className="flex hover:bg-red-50 w-full items-center  text-gray-400 justify-center lg:justify-start gap-3.5 px-2 lg:px-4 py-3 rounded-2xl text-xs font-bold transition-all cursor-pointer">
+           <div  className="p-2 rounded-xl flex items-center justify-center transition-colors bg-white border border-slate-100 shrink-0">
+             <LogOut className="w-4 h-4 text-red-500"/>
+            </div>
+            <span className="hidden lg:inline">Log out</span>
+          </button>
         </nav>
       </div>
 

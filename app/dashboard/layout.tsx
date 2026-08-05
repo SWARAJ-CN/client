@@ -2,6 +2,7 @@
 
 import React from "react";
 import Sidebar from "@/components/Dashboard/common/sidebar";
+import DashboardHeader from "@/components/headers/DashboardHeader";
 
 export default function DashboardLayout({
   children,
@@ -9,16 +10,13 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid h-screen w-full grid-cols-[64px_1fr] md:grid-cols-[64px_1fr] lg:grid-cols-[266.5px_1fr]">
-      {/* Sidebar Container */}
-      <aside>
+    <div className="grid h-screen w-full grid-cols-[64px_1fr] md:grid-cols-[64px_1fr] lg:grid-cols-[266.5px_1fr] bg-[#E2E8F0]">
         <Sidebar />
-      </aside>
-
-      {/* Main Content Area */}
-      <main className="overflow-y-auto p-6 bg-background">
+      <main className="overflow-y-scroll [&::-webkit-scrollbar]:hidden bg-background">
+         <DashboardHeader/>
         {children}
       </main>
+
     </div>
   );
 }

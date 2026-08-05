@@ -3,9 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { FaFacebook, FaApple, FaGoogle } from "react-icons/fa";
+import { useRouter } from "next/navigation";
 
 const RegCard = () => {
+
   const [rememberMe, setRememberMe] = useState<boolean>(true);
+  const route = useRouter()
 
   return (
     <div className="w-full max-w-[452.5px] min-h-[713.5px] bg-white rounded-[15px] shadow-2xl p-8 border border-slate-100 flex flex-col items-center justify-between z-20">
@@ -110,6 +113,7 @@ const RegCard = () => {
 
       
         <button
+          onClick={()=>route.push('/dashboard')}  // just for temp re-di
           type="submit"
           className="w-full h-[45px] bg-[#4FD1C5] cursor-pointer text-white font-bold text-[10px] tracking-wider uppercase  rounded-xl shadow-md transition-all active:scale-[0.98] mt-3"
         >

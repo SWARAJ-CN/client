@@ -2,8 +2,12 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const LoginForm = () => {
+
+  const route = useRouter()
+  
   const [rememberMe, setRememberMe] = useState<boolean>(true);
 
   return (
@@ -66,6 +70,7 @@ const LoginForm = () => {
 
         
         <button
+          onClick={()=>route.push('/dashboard')}  // just for temp re-di
           type="submit"
           className="w-full bg-[#4FD1C5] hover:bg-[#3de8d7] cursor-pointer text-white font-bold text-xs uppercase tracking-wider py-3.5 rounded-2xl shadow-md transition-all active:scale-[0.98] mt-4"
         >

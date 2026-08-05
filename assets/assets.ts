@@ -1,9 +1,12 @@
 import { Key, LayoutDashboard, User, UserRoundKey } from 'lucide-react'
 import logo from './logo.png'
 import wave from './wave.png'
+import dashHero from './dashhero.png'
+import usergroup from './userGroup.jpg'
 
 export const asset = { 
- logo,wave
+ logo,wave,dashHero,
+ usergroup
 }
 
 export const register_menus = [
