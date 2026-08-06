@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -15,9 +15,9 @@ import {
 } from "lucide-react";
 
 const Sidebar = () => {
-
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
   const pathname = usePathname();
-  const route = useRouter()  //for temp out
+  const route = useRouter(); 
   const mainNavItems = [
     { name: "Dashboard", href: "/dashboard", icon: Home },
     { name: "Tables", href: "/dashboard/tables", icon: BarChart2 },
@@ -31,10 +31,10 @@ const Sidebar = () => {
     // { name: "Sign Up", href: "/dashboard/signup", icon: Rocket },
   ];
 
-  const HandleLogout = () =>{
-    localStorage.removeItem("token")
-    route.push('/auth/register')
-  }
+  const HandleLogout = () => {
+    localStorage.removeItem("token");
+    route.push("/auth/register");
+  };
 
   return (
     <aside className="w-full h-full min-h-screen  border-slate-100 p-2 lg:p-4 flex flex-col  select-none">
@@ -118,9 +118,12 @@ const Sidebar = () => {
               </Link>
             );
           })}
-          <button onClick={HandleLogout} className="flex hover:bg-red-50 w-full items-center  text-gray-400 justify-center lg:justify-start gap-3.5 px-2 lg:px-4 py-3 rounded-2xl text-xs font-bold transition-all cursor-pointer">
-           <div  className="p-2 rounded-xl flex items-center justify-center transition-colors bg-white border border-slate-100 shrink-0">
-             <LogOut className="w-4 h-4 text-red-500"/>
+          <button
+            onClick={() => setShowLogoutModal(true)}
+            className="flex hover:bg-red-50 w-full items-center  text-gray-400 justify-center lg:justify-start gap-3.5 px-2 lg:px-4 py-3 rounded-2xl text-xs font-bold transition-all cursor-pointer"
+          >
+            <div className="p-2 rounded-xl flex items-center justify-center transition-colors bg-white border border-slate-100 shrink-0">
+              <LogOut className="w-4 h-4 text-red-500" />
             </div>
             <span className="hidden lg:inline">Log out</span>
           </button>
@@ -159,6 +162,38 @@ const Sidebar = () => {
           <span className="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 w-[300px] h-[300px] rounded-full border border-white/20" />
         </div>
       </div>
+
+      {showLogoutModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-xl mx-4 transform transition-all">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2 rounded-xl bg-red-50 text-red-500">
+                <LogOut className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-800">
+                Confirm Logout
+              </h3>
+            </div>
+            <p className="text-xs text-slate-500 mb-6 font-medium">
+              Are you sure you want to log out of your account?
+            </p>
+            <div className="flex items-center gap-3 justify-end">
+              <button
+                onClick={() => setShowLogoutModal(false)}
+                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={HandleLogout}
+                className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-red-500 hover:bg-red-600 transition-colors shadow-sm"
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </aside>
   );
 };
