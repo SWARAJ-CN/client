@@ -1,7 +1,9 @@
 import { asset } from "@/assets/assets";
 import { dashboardStats } from "@/assets/dashboard";
-import BarChart from "@/components/Dashboard/Charts/BarChart";
-import Spline from "@/components/Dashboard/Charts/Spline";
+import { ordersData } from "@/assets/orders";
+import BarChart from "@/components/Dashboard/dashboard/Charts/BarChart";
+import Spline from "@/components/Dashboard/dashboard/Charts/Spline";
+import Project from "@/components/Dashboard/dashboard/tables/Project";
 import { ArrowRight, Rocket } from "lucide-react";
 import Image from "next/image";
 import { ReactNode } from "react";
@@ -54,7 +56,7 @@ const DashboardLayout = ({ children }: LayoutProps) => {
       )}
 
       <div className="p-6 space-y-6  min-h-screen">
-        <div className="w-full h-20 flex flex-row gap-[24px] flex-nowrap overflow-x-scroll [&::-webkit-scrollbar]:hidden">
+        <div className="w-full h-fit py-2 flex flex-row gap-[24px] flex-nowrap overflow-x-scroll [&::-webkit-scrollbar]:hidden">
           {dashboardStats?.map((item, idx) => (
             <div
               key={idx}
@@ -80,7 +82,7 @@ const DashboardLayout = ({ children }: LayoutProps) => {
             </div>
           ))}
         </div>
-        {/* Row 1 */}
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/*  */}
           <div className="lg:col-span-7 rounded-2xl shadow bg-[#FFFFFF] p-[17.5px] max-w-[992px] min-h-[290.5px] flex items-center overflow-hidden flex-col md:flex-row justify-between gap-6">
@@ -115,7 +117,7 @@ const DashboardLayout = ({ children }: LayoutProps) => {
             </div>
           </div>
           {/*  */}
-          <div className="lg:col-span-5 bg-[#FFFFFF]  rounded-2xl p-[17.5px] max-h-[290.5px] max-w-[654px] overflow-hidden flex  ">
+          <div className="lg:col-span-5 bg-[#FFFFFF] shadow-md rounded-2xl p-[17.5px] max-h-[290.5px] max-w-[654px] overflow-hidden flex  ">
             <div className="relative w-full h-full  overflow-hidden rounded-2xl">
               <Image
                 src={asset.usergroup}
@@ -145,11 +147,10 @@ const DashboardLayout = ({ children }: LayoutProps) => {
           </div>
         </div>
 
-        {/* Row 2 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 overflow-hidden  rounded-2xl p-4 bg-[#FFFFFF] min-h-[445px] max-w-[652px] flex flex-col">
-            <div className="max-w-[620px] h-[222px] bg-linear-to-tr from-[#313860] to-[#151928] rounded-xl ">
-              <Spline />
+          <div className="lg:col-span-5 overflow-hidden shadow-md rounded-2xl p-4 bg-[#FFFFFF] max-h-[445px]  sm:min-w-full md:max-w-[652px] flex flex-col">
+            <div className="sm:min-w-full md:max-w-[620px] max-h-[222px]  overflow-hidden bg-linear-to-tr from-[#313860] to-[#151928] rounded-xl py-3 ">
+              <BarChart />
             </div>
             <div className="w-[127.5px] h-[50.5px] flex flex-col gap-1 mt-[24px]">
               <span className="text-gray-700 text-[18px] font-extrabold">
@@ -177,23 +178,70 @@ const DashboardLayout = ({ children }: LayoutProps) => {
                 <p className="text-gray-700 text-[18px] font-extrabold">
                   32,984
                 </p>
-                <span className="w-full h-1 rounded-xl bg-slate-300"> <span className="h-full w-[50%] rounded-xl block bg-[#4FD1C5]"></span> </span>
+                <span className="w-full h-1 rounded-xl bg-slate-300">
+                  {" "}
+                  <span className="h-full w-[50%] rounded-xl block bg-[#4FD1C5]"></span>{" "}
+                </span>
               </div>
             </div>
           </div>
-          <div className="lg:col-span-7 skeleton rounded-2xl p-4  min-h-[350px] flex items-center justify-center">
-            <BarChart />
+          <div className="lg:col-span-7 bg-[#FFFFFF] shadow-md rounded-2xl p-4 overflow-hidden max-w-[924px] max-h-[445px] flex items-center justify-center">
+            <Spline />
           </div>
         </div>
 
-        {/* Row 3 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 skeleton rounded-2xl p-6  min-h-[400px] flex items-center justify-center">
-            {/*  */}
+          <div className="lg:col-span-8 shadow-md bg-[#FFFFFF] rounded-2xl p-6  max-w-[1057px] min-h-[519px] flex  ">
+            <Project />
           </div>
 
-          <div className="lg:col-span-4 skeleton rounded-2xl p-6 min-h-[400px] flex items-center justify-center">
-            {/*  */}
+          <div className="lg:col-span-4 shadow-md bg-[#FFFFFF] rounded-2xl p-6 max-w-[519px] sm:max-w-full md:min-h-[519px] flex items-center justify-center">
+            <div className="w-full h-full flex flex-col justify-between">
+              <div className="mb-[15px]">
+                <h2 className="text-[18px] font-bold text-gray-700">
+                  Orders overview
+                </h2>
+                <p className="text-sm font-normal text-gray-400 mt-1">
+                  <span className="font-bold text-[#48BB78]">+30%</span> this
+                  month
+                </p>
+              </div>
+
+              <div className="flex flex-col">
+                {ordersData.map((item, index) => {
+                  const isLast = index === ordersData.length - 1;
+
+                  return (
+                    <div key={item.id} className="relative flex gap-4">
+                      <div className="flex flex-col items-center">
+                        <div className="relative rounded-full overflow-hidden z-10 flex h-6 w-6 items-center justify-center">
+                          <Image
+                            src={item.icon}
+                            alt="order-icon"
+                            width={16}
+                            height={16}
+                            className="object-cover"
+                          />
+                        </div>
+
+                        {!isLast && (
+                          <span className="w-[2px] grow bg-gray-200 my-1 min-h-[20px]" />
+                        )}
+                      </div>
+
+                      <div className="pb-5">
+                        <p className="text-[14px] font-extrabold text-[#2D3748] leading-none">
+                          {item.title}
+                        </p>
+                        <p className="text-[12px] font-extrabold text-gray-400 mt-1.5 uppercase tracking-wide">
+                          {item.date}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </div>

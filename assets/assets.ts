@@ -3,10 +3,11 @@ import logo from './logo.png'
 import wave from './wave.png'
 import dashHero from './dashhero.png'
 import usergroup from './userGroup.jpg'
+import dummy from './author1.jpg'
 
 export const asset = { 
  logo,wave,dashHero,
- usergroup
+ usergroup,dummy
 }
 
 export const register_menus = [
