@@ -1,6 +1,16 @@
+"use client"
+
+import { usePathname } from "next/navigation"
+
 const Footer = () => {
+
+  const pathname = usePathname()
+
+  const isInclude = pathname.includes('register') || pathname.includes('login')
+  
+
   return (
-   <footer className="w-full py-[28px] bg-[#E2E8F0]">
+   <footer className={`w-full py-[28px] ${isInclude ? "bg-white" : "bg-[#E2E8F0]"}`}>
   <div className="max-w-[1600px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[12px] text-[#A0AEC0]">
     
    

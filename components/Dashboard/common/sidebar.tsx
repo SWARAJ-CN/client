@@ -33,6 +33,7 @@ const Sidebar = () => {
 
   const HandleLogout = () =>{
     localStorage.removeItem("token")
+    route.push('/auth/register')
   }
 
   return (
