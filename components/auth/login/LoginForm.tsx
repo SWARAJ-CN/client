@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 
+const API_BASE = "/api/auth";
+
 
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
@@ -26,6 +28,8 @@ const LoginForm = () => {
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitError, setSubmitError] = useState<string>("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -40,10 +44,10 @@ const LoginForm = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError("");
 
-   
     const result = loginSchema.safeParse(formData);
 
     if (!result.success) {
@@ -58,9 +62,29 @@ const LoginForm = () => {
       return;
     }
 
-  
-    console.log("Validated Login Data:", result.data);
-    router.push("/dashboard");
+    try {
+      setIsSubmitting(true);
+      const response = await fetch(`${API_BASE}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: result.data.email,
+          password: result.data.password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Login failed");
+      }
+      localStorage.setItem("token", "true");
+      router.push("/dashboard");
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Login failed");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -135,11 +159,16 @@ const LoginForm = () => {
           <span className="text-xs font-bold text-slate-700">Remember me</span>
         </div>
 
+        {submitError && (
+          <p className="text-[10px] text-red-500 font-medium pl-1">{submitError}</p>
+        )}
+
         <button
           type="submit"
-          className="w-full bg-[#4FD1C5] hover:bg-[#3de8d7] cursor-pointer text-white font-bold text-xs uppercase tracking-wider py-3.5 rounded-2xl shadow-md transition-all active:scale-[0.98] mt-4"
+          disabled={isSubmitting}
+          className="w-full bg-[#4FD1C5] hover:bg-[#3de8d7] cursor-pointer text-white font-bold text-xs uppercase tracking-wider py-3.5 rounded-2xl shadow-md transition-all active:scale-[0.98] mt-4 disabled:opacity-70"
         >
-          SIGN IN
+          {isSubmitting ? "Signing in..." : "SIGN IN"}
         </button>
       </form>
 

@@ -4,7 +4,7 @@ import LoginHeader from "@/components/headers/LoginHeader";
 
 const SignInPage = () => {
   return (
-    <div className=" min-h-screen w-full bg-[#E2E8F0] flex flex-col justify-between relative overflow-hidden">
+    <div className=" min-h-screen w-full bg-[#FFFFFF] flex flex-col justify-between relative overflow-hidden">
 
       
           <LoginHeader/>

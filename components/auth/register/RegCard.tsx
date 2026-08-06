@@ -6,6 +6,8 @@ import { FaFacebook, FaApple, FaGoogle } from "react-icons/fa";
 import { useRouter } from "next/navigation";
 import { z } from "zod";
 
+const API_BASE = "/api/auth";
+
 
 const registerSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -29,6 +31,8 @@ const RegCard = () => {
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitError, setSubmitError] = useState<string>("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
@@ -43,10 +47,10 @@ const RegCard = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError("");
 
-    
     const result = registerSchema.safeParse(formData);
 
     if (!result.success) {
@@ -57,13 +61,34 @@ const RegCard = () => {
           formattedErrors[field] = issue.message;
         }
       });
-      setErrors(formattedErrors);  
+      setErrors(formattedErrors);
       return;
     }
 
-    
-    console.log("Validated Form Data:", result.data);
-    router.push("/dashboard");
+    try {
+      setIsSubmitting(true);
+      const response = await fetch(`${API_BASE}/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: result.data.name,
+          email: result.data.email,
+          password: result.data.password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Registration failed");
+      }
+
+      router.push("/auth/login");
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Registration failed");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -183,11 +208,16 @@ const RegCard = () => {
           <span className="text-xs font-medium text-slate-700">Remember me</span>
         </div>
 
+        {submitError && (
+          <p className="text-[10px] text-red-500 font-medium pl-1">{submitError}</p>
+        )}
+
         <button
           type="submit"
-          className="w-full h-[45px] bg-[#4FD1C5] cursor-pointer text-white font-bold text-[10px] tracking-wider uppercase rounded-xl shadow-md transition-all active:scale-[0.98] mt-3"
+          disabled={isSubmitting}
+          className="w-full h-[45px] bg-[#4FD1C5] cursor-pointer text-white font-bold text-[10px] tracking-wider uppercase rounded-xl shadow-md transition-all active:scale-[0.98] mt-3 disabled:opacity-70"
         >
-          SIGN UP
+          {isSubmitting ? "Creating account..." : "SIGN UP"}
         </button>
       </form>
 

@@ -6,7 +6,7 @@ import RegCard from "@/components/auth/register/RegCard";
 
 const Page = () => {
   return (
-    <div className="min-h-screen w-full bg-[#E2E8F0] p-[24px] flex flex-col items-center justify-start">
+    <div className="min-h-screen w-full bg-[#FFFFFF] p-[24px] flex flex-col items-center justify-start">
     
       <div className="relative w-full min-h-[520.5px] bg-[#4FD1C5] rounded-[24px] pt-6 pb-48 px-6 md:px-12 text-white shadow-lg overflow-hidden flex flex-col ">
         

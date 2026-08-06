@@ -31,6 +31,10 @@ const Sidebar = () => {
     // { name: "Sign Up", href: "/dashboard/signup", icon: Rocket },
   ];
 
+  const HandleLogout = () =>{
+    localStorage.removeItem("token")
+  }
+
   return (
     <aside className="w-full h-full min-h-screen  border-slate-100 p-2 lg:p-4 flex flex-col  select-none">
       <div>
@@ -113,7 +117,7 @@ const Sidebar = () => {
               </Link>
             );
           })}
-          <button onClick={()=>route.push('/auth/register')} className="flex hover:bg-red-50 w-full items-center  text-gray-400 justify-center lg:justify-start gap-3.5 px-2 lg:px-4 py-3 rounded-2xl text-xs font-bold transition-all cursor-pointer">
+          <button onClick={HandleLogout} className="flex hover:bg-red-50 w-full items-center  text-gray-400 justify-center lg:justify-start gap-3.5 px-2 lg:px-4 py-3 rounded-2xl text-xs font-bold transition-all cursor-pointer">
            <div  className="p-2 rounded-xl flex items-center justify-center transition-colors bg-white border border-slate-100 shrink-0">
              <LogOut className="w-4 h-4 text-red-500"/>
             </div>
