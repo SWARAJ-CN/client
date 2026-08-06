@@ -21,9 +21,14 @@ const Settings = () => {
     publicProfile: false,
   });
 
-  const handleToggle = (key) => {
-    setSettings((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
+  type SettingsState = typeof settings;
+
+const handleToggle = (key: keyof SettingsState) => {
+  setSettings((prev) => ({
+    ...prev,
+    [key]: !prev[key],
+  }));
+};
 
   return (
     <div className="w-full min-h-screen  flex justify-center items-start">
@@ -116,8 +121,17 @@ const Settings = () => {
   );
 };
 
+interface ToggleItemProps {
+  label: string;
+  enabled: boolean;
+  onChange: () => void;
+}
 
-const ToggleItem = ({ label, enabled, onChange }) => {
+const ToggleItem = ({
+  label,
+  enabled,
+  onChange,
+}: ToggleItemProps) => {
   return (
     <label className="flex items-center space-x-3.5 cursor-pointer group select-none">
       <button
