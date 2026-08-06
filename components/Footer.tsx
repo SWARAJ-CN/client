@@ -15,7 +15,7 @@ const Footer = () => {
     
    
     <p className="text-center md:text-left">
-      &copy; 2021, Made with ❤️ by{' '}
+      &copy; {new Date().getFullYear()}, Made with ❤️ by{' '}
       <span className="font-bold text-[#4FD1C5] hover:underline">
         Creative Tim
       </span>{' '}
