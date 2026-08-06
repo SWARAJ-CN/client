@@ -6,13 +6,9 @@ import Spline from "@/components/Dashboard/dashboard/Charts/Spline";
 import Project from "@/components/Dashboard/dashboard/tables/Project";
 import { ArrowRight, Rocket } from "lucide-react";
 import Image from "next/image";
-import { ReactNode } from "react";
 
-interface LayoutProps {
-  children: ReactNode;
-}
 
-const DashboardLayout = ({ children }: LayoutProps) => {
+const DashboardLayout = () => {
   return (
     <>
       {/* skel loading */}

@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {useEffect} from "react";
 import { useRouter } from "next/navigation";
 
 export default function Home() {
   const router = useRouter();
-  const [loading, setLoading] = useState(true);
+
 
   useEffect(() => {
   
@@ -22,7 +22,7 @@ export default function Home() {
     return () => clearTimeout(timer);
   }, [router]);
 
-  if (loading) {
+
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-slate-50">
        
@@ -33,7 +33,7 @@ export default function Home() {
         </p>
       </div>
     );
-  }
+
 
   return null;
 }

@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react';
+import Image from 'next/image';
 import React from 'react';
 
 
@@ -62,7 +63,7 @@ const Projects = () => {
               <div>
               
                 <div className="relative overflow-hidden rounded-2xl aspect-[16/10] mb-4 bg-slate-100">
-                  <img
+                  <Image
                     src={project.image}
                     alt={project.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -86,7 +87,7 @@ const Projects = () => {
               <div className="flex items-center justify-between pt-2">
                 <div className="flex -space-x-2 overflow-hidden">
                   {project.team.map((avatar, idx) => (
-                    <img
+                    <Image
                       key={idx}
                       src={avatar}
                       alt="Team member"

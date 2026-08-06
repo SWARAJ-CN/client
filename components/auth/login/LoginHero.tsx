@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { asset } from "@/assets/assets";
-import LoginHeader from "@/components/headers/LoginHeader";
+
 
 const LoginHero = () => {
   return (

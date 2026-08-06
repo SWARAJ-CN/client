@@ -1,5 +1,4 @@
 "use client"
-import React, { useState } from 'react';
 import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa';
 
 const ProfileInfo = () => {

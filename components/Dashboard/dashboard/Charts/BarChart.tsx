@@ -1,16 +1,13 @@
 "use client";
 
-import { TrendingUp } from "lucide-react";
 import {
   Bar,
   BarChart as RechartsBarChart,
-  CartesianGrid,
   YAxis,
   XAxis,
 } from "recharts";
 
 import {
-  Card,
   CardContent,
   //   CardFooter,
 } from "@/components/ui/card";
