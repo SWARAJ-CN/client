@@ -33,7 +33,7 @@ export default function ProfileLayout({ children }: ProfileLayoutProps) {
     <div className="p-3 sm:p-6 space-y-6 bg-transparent min-h-screen">
       <div className="relative mb-28 sm:mb-20 md:mb-16">
         
-        <div className="relative min-h-[260px] sm:h-[300px] w-full rounded-2xl bg-[#4FD1C5] p-2 sm:p-4 flex justify-between items-start">
+        <div className="relative min-h-[260px] sm:h-[300px] overflow-hidden w-full rounded-2xl bg-[#4FD1C5] p-2 sm:p-4 flex justify-between items-start">
            <div 
                   className="absolute w-[180%] h-[180%]  pointer-events-none"
                   style={{ transform: "rotate(-163.69deg)" }}
