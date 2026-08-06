@@ -68,7 +68,7 @@ const handleToggle = (key: keyof SettingsState) => {
             </div>
           </div>
 
-          {/* SECTION 2: APPLICATION */}
+          
           <div>
             <h3 className="text-xs font-bold tracking-wider text-slate-400 uppercase mb-4">
               Application
