@@ -30,15 +30,18 @@ export default function ProfileLayout({ children }: ProfileLayoutProps) {
   };
 
   return (
-    <div className="p-6 space-y-6 bg-transparent min-h-screen">
-      <div className="relative mb-16">
-        <div className="h-[300px] w-full rounded-2xl bg-[#4FD1C5] p-4 flex justify-between items-start">
+    <div className="p-3 sm:p-6 space-y-6 bg-transparent min-h-screen">
+      <div className="relative mb-28 sm:mb-20 md:mb-16">
+        
+        <div className="min-h-[260px] sm:h-[300px] w-full rounded-2xl bg-[#4FD1C5] p-2 sm:p-4 flex justify-between items-start">
           <DashboardHeader />
         </div>
 
-        <div className="absolute -bottom-10 left-6 right-6 bg-white/80 backdrop-blur-md rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16">
+       
+        <div className="absolute -bottom-24 sm:-bottom-14 md:-bottom-10 left-3 right-3 sm:left-6 sm:right-6 bg-white/80 backdrop-blur-md rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm border border-white/20">
+          
+          <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3 sm:gap-4 w-full md:w-auto">
+            <div className="relative w-16 h-16 shrink-0">
               <div className="w-full h-full rounded-2xl bg-slate-200 overflow-hidden">
                 <Image
                   alt="avatar"
@@ -52,36 +55,39 @@ export default function ProfileLayout({ children }: ProfileLayoutProps) {
               </button>
             </div>
 
-            <div>
-              <h1 className="text-lg font-bold text-slate-800">
+            <div className="min-w-0">
+              <h1 className="text-lg font-bold text-slate-800 truncate">
                 {userData.name}
               </h1>
-              <p className="text-sm text-slate-500">{userData.email}</p>
+              <p className="text-sm text-slate-500 truncate">{userData.email}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 p-1 rounded-xl">
-            {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`px-4 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                    isActive
-                      ? "bg-white shadow-sm border border-slate-200 text-slate-800"
-                      : "text-slate-600 hover:bg-slate-100"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+         
+          <div className="w-full md:w-auto overflow-x-auto no-scrollbar">
+            <div className="flex items-center justify-start sm:justify-center md:justify-end gap-1 sm:gap-2 p-1 rounded-xl bg-slate-100/60 sm:bg-transparent min-w-max">
+              {NAV_LINKS.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`px-3 sm:px-4 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap ${
+                      isActive
+                        ? "bg-white shadow-sm border border-slate-200 text-slate-800"
+                        : "text-slate-600 hover:bg-slate-100"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="h-fit  rounded-xl space-y-4 ">
+      <div className="h-fit rounded-xl space-y-4">
         {children}
       </div>
     </div>
