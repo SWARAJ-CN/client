@@ -21,10 +21,11 @@ const ProfileInfo = () => {
         const data = await fetch("/api/user").then((res) => res.json());
         setUserData(data[0]);
         // console.log(data);
-      } catch (error) {
+      } catch {
         toast.error("Unstable internet!!");
       }
     };
+    fetchAuthorsTable()
   }, []);
 
   console.log(userData);

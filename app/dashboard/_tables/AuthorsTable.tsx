@@ -13,11 +13,20 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
+export interface Author {
+  id: number;
+  name: string;
+  email: string;
+  position: string;
+  department: string;
+  status: boolean;
+  employed: string;
+  image: string | null;
+}
+
 export function AuthorsTable() {
-  const [authorsTable, setAuthorsTable] = useState<any[]>([]);
- 
 
-
+  const [authorsTable, setAuthorsTable] = useState<Author[]>([]);
 
   useEffect(() => {
       const fetchAuthorsTable = async () => {
@@ -25,12 +34,12 @@ export function AuthorsTable() {
       const data = await fetch("/api/authors").then((res) => res.json());
       setAuthorsTable(data);
       // console.log(data);
-    } catch (error) {
+    } catch {
       toast.error("Unstable internet!!");
-      console.log(error);
-      
+      // console.log(error);
     }
   };
+  fetchAuthorsTable()
   }, []);
 
   return (

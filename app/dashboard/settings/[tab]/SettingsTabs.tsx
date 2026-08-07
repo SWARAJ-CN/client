@@ -26,10 +26,9 @@ const SettingsTabs = () => {
         const response = await fetch(`/api?mongoId=${mongoId}`);
         const data = await response.json();
         setUserData(data.user);
-      } catch (error) {
+      }catch{
         toast.error("unstable internet!!");
-        console.log(error);
-        
+        // console.log(error);
       }
     };
     getUser();

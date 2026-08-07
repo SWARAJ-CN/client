@@ -12,10 +12,23 @@ import { EllipsisVertical } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+export interface Member {
+  id: number;
+  name: string;
+  avatar: string | null;
+}
+
+export interface Project {
+  id: number;
+  logo: string | null;
+  company: string;
+  members: Member[];
+  budget: number;
+  completion: number;
+}
 
 export function ProjectTable() {
-   const [projectTable, setProjectTable] = useState<any[]>([]);
-
+  const [projectTable, setProjectTable] = useState<Project[]>([]);
    
 
   useEffect(() => {
@@ -24,10 +37,11 @@ export function ProjectTable() {
       const data = await fetch("/api/project").then((res) => res.json());
       setProjectTable(data);
       // console.log(data);
-    } catch (error) {
+    } catch {
       toast.error("Unstable internet!!");
     }
   };
+  fetchProjects()
   }, []);
   return (
     <Table className="h-[155px] w-full ">
