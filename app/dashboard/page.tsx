@@ -117,7 +117,7 @@ const DashboardLayout = () => {
             </div>
           </div>
           {/*  */}
-          <div className="lg:col-span-5 bg-[#FFFFFF] shadow-md rounded-2xl p-[17.5px] max-h-[290.5px] lg:max-h-[290.5px] w-full min-w-0 sm:min-w-0 md:min-w-0 lg:min-w-[654px] overflow-hidden flex">
+          <div className="lg:col-span-5 bg-[#FFFFFF] shadow-md rounded-2xl p-[17.5px] max-h-[290.5px] lg:max-h-[290.5px] max-w-[654px] overflow-hidden flex">
             <div className="relative w-full h-full min-h-[255.5px] lg:min-h-0 overflow-hidden rounded-2xl">
               <Image
                 src={asset.usergroup}
