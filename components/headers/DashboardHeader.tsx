@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 const DashboardHeader = () => {
   const pathname = usePathname();
-  const include: boolean = pathname.includes("profile");
+  const include: boolean = pathname.includes("profile") || pathname.includes('general') ||pathname.includes('security')
 
   return (
     <>
@@ -21,7 +21,7 @@ const DashboardHeader = () => {
                 .split("/")
                 .map((part) =>
                   part ? part.charAt(0).toUpperCase() + part.slice(1) : ""
-                )
+                 )
                 .join("/")}
             </span>
           </span>

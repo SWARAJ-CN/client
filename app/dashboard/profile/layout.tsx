@@ -1,15 +1,24 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import DashboardHeader from "@/components/headers/DashboardHeader";
 import { asset } from "@/assets/assets";
 import Image from "next/image";
 import { Pencil } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import toast from "react-hot-toast";
 
 interface ProfileLayoutProps {
   children: React.ReactNode;
+}
+
+
+export interface ProfileInfo {
+   id: string;
+  name: string;
+  email: string;
+  // image: string;
 }
 
 const NAV_LINKS = [
@@ -22,12 +31,29 @@ const NAV_LINKS = [
 export default function ProfileLayout({ children }: ProfileLayoutProps) {
   const pathname = usePathname();
 
-  const userData = {
-    id: "1",
-    name: "Esthera Jackson",
-    email: "esthera@simmmple.com",
-    image: asset.dummy,
-  };
+  const [userData,setUserData] = useState<ProfileInfo | null>(null)
+
+  // const userData = {
+  //   id: "1",
+  //   name: "Esthera Jackson",
+  //   email: "esthera@simmmple.com",
+  //   image: asset.dummy,
+  // };
+    useEffect(() => {
+      const getUser = async () => {
+        try {
+          const mongoId = localStorage.getItem("userId");
+          if (!mongoId) return;
+  
+          const response = await fetch(`/api?mongoId=${mongoId}`);
+          const data = await response.json();
+          setUserData(data.user);
+        } catch (error) {
+          toast.error("unstable internet!!");
+        }
+      };
+      getUser();
+    }, []);
 
   return (
     <div className="p-3 sm:p-6 space-y-6 bg-transparent min-h-screen">
@@ -57,7 +83,7 @@ export default function ProfileLayout({ children }: ProfileLayoutProps) {
               <div className="w-full h-full rounded-2xl bg-slate-200 overflow-hidden">
                 <Image
                   alt="avatar"
-                  src={userData.image}
+                  src={asset.dummy}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -69,9 +95,9 @@ export default function ProfileLayout({ children }: ProfileLayoutProps) {
 
             <div className="min-w-0">
               <h1 className="text-lg font-bold text-slate-800 truncate">
-                {userData.name}
+                {userData?.name}
               </h1>
-              <p className="text-sm text-slate-500 truncate">{userData.email}</p>
+              <p className="text-sm text-slate-500 truncate">{userData?.email}</p>
             </div>
           </div>
 

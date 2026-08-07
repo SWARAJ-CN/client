@@ -1,6 +1,6 @@
 import { connectDB } from "@/lib/config/db";
 import User from "@/lib/models/User";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
 export async function POST(request: Request) {
   try {
@@ -40,4 +40,14 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
+}
+
+export async function GET(request: NextRequest) {
+  const id = request.nextUrl.searchParams.get("mongoId");
+  const response = await User.findById(id)
+  const user = {
+    email:response.email,
+    name:response.name
+  }
+  return NextResponse.json({ user:user });
 }

@@ -15,7 +15,7 @@ export default function Home() {
       if (token) {
         router.replace("/dashboard");
       } else {
-        router.replace("/auth/register");
+        router.replace("/register");
       }
     }, 3000);
 

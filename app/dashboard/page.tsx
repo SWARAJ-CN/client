@@ -1,9 +1,9 @@
 import { asset } from "@/assets/assets";
 import { dashboardStats } from "@/assets/dashboard";
 import { ordersData } from "@/assets/orders";
-import BarChart from "@/components/Dashboard/dashboard/Charts/BarChart";
-import Spline from "@/components/Dashboard/dashboard/Charts/Spline";
-import Project from "@/components/Dashboard/dashboard/tables/Project";
+import BarChart from "@/app/dashboard/_charts/BarChart";
+import Spline from "@/app/dashboard/_charts/Spline";
+import Project from "@/app/dashboard/_tables/Project";
 import { ArrowRight, Rocket } from "lucide-react";
 import Image from "next/image";
 
@@ -11,8 +11,6 @@ import Image from "next/image";
 const DashboardLayout = () => {
   return (
     <>
-      {/* skel loading */}
-      {/* in feture no api respose get */}
       {!dashboardStats && (
         <div className="p-6 space-y-6  min-h-screen">
           <div className="w-full h-20 skeleton">
@@ -51,7 +49,7 @@ const DashboardLayout = () => {
         </div>
       )}
 
-      <div className="p-6 space-y-6  min-h-screen">
+      <div className="px-[31.5px] py-[29px] flex flex-col gap-[23.5px]  min-h-screen">
         <div className="w-full h-fit py-2 flex flex-row gap-[24px] flex-nowrap overflow-x-scroll [&::-webkit-scrollbar]:hidden">
           {dashboardStats?.map((item, idx) => (
             <div

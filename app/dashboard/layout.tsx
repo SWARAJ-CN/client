@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import Sidebar from "@/components/Dashboard/common/sidebar";
+import Sidebar from "@/app/dashboard/_common/sidebar";
 import DashboardHeader from "@/components/headers/DashboardHeader";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -17,7 +17,7 @@ export default function DashboardLayout({
     const token = localStorage.getItem("token");
 
     if (!token) {
-      router.replace("/auth/register");
+      router.replace("/register");
     }
   }, [router]);
 
@@ -26,7 +26,7 @@ export default function DashboardLayout({
       <Sidebar />
 
       <main className="overflow-y-scroll [&::-webkit-scrollbar]:hidden bg-[#E2E8F0]">
-        {!pathname.includes("profile") && <DashboardHeader />}
+        {!pathname.includes("profile") ||!pathname.includes("general") || !pathname.includes("security")    && <DashboardHeader />}
         {children}
       </main>
     </div>

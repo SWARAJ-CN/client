@@ -1,8 +1,8 @@
 
-import Conversations from "@/components/Dashboard/profile/Conversations";
-import ProfileInfo from "@/components/Dashboard/profile/ProfileInfo";
-import Projects from "@/components/Dashboard/profile/Projects";
-import Settings from "@/components/Dashboard/profile/Settings";
+import Conversations from "@/app/dashboard/profile/_tabs/Conversations";
+import ProfileInfo from "@/app/dashboard/profile/_tabs/ProfileInfo";
+import Projects from "@/app/dashboard/profile/_tabs/Projects";
+import Settings from "@/app/dashboard/profile/_tabs/Settings";
 import { notFound } from "next/navigation";
 
 const pages = {

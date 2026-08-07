@@ -1,6 +1,6 @@
 import { authors } from "@/assets/authors";
-import AuthorsTable from "@/components/Dashboard/Tables/AuthorsTable";
-import ProjectTable from  "@/components/Dashboard/Tables/ProjectTable";
+import AuthorsTable from "@/app/dashboard/_tables/AuthorsTable";
+import ProjectTable from  "@/app/dashboard/_tables/ProjectTable";
 import { CircleCheck } from 'lucide-react';
 const page = () => {
 
