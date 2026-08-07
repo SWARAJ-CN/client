@@ -26,7 +26,9 @@ export default function DashboardLayout({
       <Sidebar />
 
       <main className="overflow-y-scroll [&::-webkit-scrollbar]:hidden bg-[#E2E8F0]">
-        {!pathname.includes("profile") ||!pathname.includes("general") || !pathname.includes("security")    && <DashboardHeader />}
+        {!pathname.includes("profile") && !pathname.includes("settings") && (
+          <DashboardHeader />
+        )}
         {children}
       </main>
     </div>
