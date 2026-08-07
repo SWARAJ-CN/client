@@ -16,7 +16,10 @@ import toast from "react-hot-toast";
 export function ProjectTable() {
    const [projectTable, setProjectTable] = useState<any[]>([]);
 
-   const fetchProjects = async () => {
+   
+
+  useEffect(() => {
+    const fetchProjects = async () => {
     try {
       const data = await fetch("/api/project").then((res) => res.json());
       setProjectTable(data);
@@ -25,9 +28,6 @@ export function ProjectTable() {
       toast.error("Unstable internet!!");
     }
   };
-
-  useEffect(() => {
-    fetchProjects();
   }, []);
   return (
     <Table className="h-[155px] w-full ">

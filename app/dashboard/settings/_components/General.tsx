@@ -3,7 +3,7 @@
 import { useSettings } from "../_context/SettingsContext";
 import InputField from "./InputField";
 
-export default function General({ initialData }: { initialData?: any }) {
+export default function General() {
   const { formData, setFormData } = useSettings();
 
   const generalData = formData?.general || {};

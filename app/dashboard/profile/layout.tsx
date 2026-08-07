@@ -50,6 +50,8 @@ export default function ProfileLayout({ children }: ProfileLayoutProps) {
           setUserData(data.user);
         } catch (error) {
           toast.error("unstable internet!!");
+          console.log(error);
+          
         }
       };
       getUser();

@@ -17,18 +17,20 @@ export function AuthorsTable() {
   const [authorsTable, setAuthorsTable] = useState<any[]>([]);
  
 
-  const fetchAuthorsTable = async () => {
+
+
+  useEffect(() => {
+      const fetchAuthorsTable = async () => {
     try {
       const data = await fetch("/api/authors").then((res) => res.json());
       setAuthorsTable(data);
       // console.log(data);
     } catch (error) {
       toast.error("Unstable internet!!");
+      console.log(error);
+      
     }
   };
-
-  useEffect(() => {
-    fetchAuthorsTable();
   }, []);
 
   return (

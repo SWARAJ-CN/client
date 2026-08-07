@@ -1,5 +1,5 @@
 import { SettingsProvider } from "./_context/SettingsContext";
-import SettingsTabs from "./SettingsTabs";
+import SettingsTabs from "./[tab]/SettingsTabs";
 
 
 export default function SettingsLayout({
