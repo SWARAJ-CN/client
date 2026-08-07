@@ -66,7 +66,7 @@ const SettingsTabs = () => {
         </div>
 
        
-        <div className="absolute  -bottom-24 sm:-bottom-14 md:-bottom-10 left-3 right-3 sm:left-6 sm:right-6 bg-white/90 backdrop-blur-md rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm border border-white/20 ">
+        <div className="absolute  -bottom-24 sm:-bottom-14 md:-bottom-10 left-3 right-3 sm:left-6 sm:right-6 bg-white/90 backdrop-blur-md rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm border border-white/20 md:w-md">
           <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3 sm:gap-4 w-full md:w-auto">
             <div className="relative w-14 h-14 sm:w-16 sm:h-16 shrink-0">
               <div className="w-full h-full rounded-2xl bg-slate-200 overflow-hidden">

@@ -3,14 +3,17 @@
 import { useSettings } from "../_context/SettingsContext";
 import InputField from "./InputField";
 
+
+
 export default function General() {
+
   const { formData, setFormData } = useSettings();
 
   const generalData = formData?.general || {};
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData((prev: any) => ({
+    setFormData((prev: typeof formData) => ({
       ...prev,
       general: {
         ...prev?.general,
