@@ -11,9 +11,14 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { tabs } from "../_config/tabs";
 import { useSettings } from "../_context/SettingsContext";
-
+interface UserData {
+  id: string;
+  name: string;
+  email: string;
+  avatar?: string | null;
+}
 const SettingsTabs = () => {
-  const [userData, setUserData] = useState<any>(null);
+  const [userData, setUserData] = useState<UserData | null>(null);
   const pathname = usePathname();
   const { formData } = useSettings();
 
