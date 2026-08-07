@@ -43,11 +43,44 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: NextRequest) {
-  const id = request.nextUrl.searchParams.get("mongoId");
-  const response = await User.findById(id)
-  const user = {
-    email:response.email,
-    name:response.name
+  try {
+    await connectDB();
+
+    const id = request.nextUrl.searchParams.get("mongoId");
+
+    console.log("Mongo ID:", id);
+
+    if (!id) {
+      return NextResponse.json(
+        { message: "mongoId is required" },
+        { status: 400 }
+      );
+    }
+
+    const user = await User.findById(id);
+
+    console.log("User:", user);
+
+    if (!user) {
+      return NextResponse.json(
+        { message: "User not found" },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    console.error(error);
+
+    return NextResponse.json(
+      { message: "Failed to fetch user" },
+      { status: 500 }
+    );
   }
-  return NextResponse.json({ user:user });
 }
