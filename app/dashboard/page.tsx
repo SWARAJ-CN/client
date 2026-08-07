@@ -65,7 +65,7 @@ const DashboardLayout = () => {
                     {item.value}
                   </span>
                   <span className="text-[#48BB78] text-[14px] font-extrabold">
-                    {item.trend.toUpperCase() == "UP" ? "+" : "-"}{" "}
+                    {item.trend.toUpperCase() == "UP" ? <span className="text-xs">+</span> : "-"}{" "}
                     {item.percentage}%
                   </span>
                 </span>
